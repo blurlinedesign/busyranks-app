@@ -25,13 +25,13 @@ drawList();ask();
 
 /* ---- the living city ---- */
 let live=false;
-const can=()=>{try{return!!document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:!/[?&]3d/.test(location.search)})}catch{return false}};
+const gl=o=>{try{return!!document.createElement('canvas').getContext('webgl2',o)}catch{return false}},can=()=>gl({}),fast=()=>gl({failIfMajorPerformanceCaveat:true});
 if(!calm&&!saving&&!weak&&can())root.classList.add('live'),start().catch(e=>{console.warn(e);root.classList.remove('live')});
 async function start(){
  const script=new Promise((ok,no)=>{const s=document.createElement('script');s.src='three.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
  const [D,{city}]=await Promise.all([fetch('london.json').then(r=>{if(!r.ok)throw 0;return r.json()}),import('./city.js'),script]);
  const canvas=$('#city'),C=await city(canvas,D,()=>{}),{T,R,scene,cam,U,cab,town}=C;
- const phone=()=>innerWidth<900;let W,H,ratio=Math.min(devicePixelRatio,phone()?1.6:1.75);
+ const phone=()=>innerWidth<900;let W,H,ratio=fast()?Math.min(devicePixelRatio,phone()?1.6:1.75):Math.min(.6,1100/innerWidth);
  const size=()=>{const w=innerWidth,h=canvas.clientHeight||innerHeight;if(w===W&&h===H)return;W=w;H=h;R.setPixelRatio(ratio);R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();U.uPx.value=H*ratio;measure()};
 
  // a column of light over each rank
@@ -84,7 +84,7 @@ async function start(){
   R.render(scene,cam)}
  let last=0,odd=0,slow=0,off=false;const end=$('#solid');new IntersectionObserver(([e])=>{off=e.boundingClientRect.top<=0&&e.isIntersecting},{threshold:[0,.01,1]}).observe(end);
  const loop=t=>{requestAnimationFrame(loop);const gone=end.getBoundingClientRect().top<=0;if(document.hidden||gone){last=t;return}const dt=Math.min(.05,(t-last)/1000||.016);last=t;
-  if(dt>.034)slow++;if(++odd>50){if(slow>22&&ratio>.75){ratio=Math.max(.75,ratio*.8);W=0;size()}odd=slow=0}frame(dt)};
+  if(dt>.034)slow++;if(++odd>40){if(slow>18&&ratio>.4){ratio=Math.max(.4,ratio*.75);W=0;size()}odd=slow=0}frame(dt)};
  root.classList.add('live');live=true;addEventListener('resize',size);new ResizeObserver(measure).observe(document.body);size();
  window.site={frame,eye,posts,VIEW,C,LEN,streets,get scene(){return scene_}};
  frame(.016);requestAnimationFrame(t=>{last=t;canvas.classList.add('on');requestAnimationFrame(loop)});
