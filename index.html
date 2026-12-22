@@ -1,43 +1,75 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BusyRanks help</title><meta name="description" content="Help for the BusyRanks app for London black cab drivers.">
+<title>BusyRanks: see where the work is likely, for London black cab drivers</title>
+<meta name="description" content="BusyRanks compares London taxi ranks now and in an hour, and tells you why. An app for black cab drivers on iPhone and iPad.">
+<link rel="canonical" href="https://busyranks.com/"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="BusyRanks for London black cab drivers"><meta property="og:description" content="See where the work is likely, before you drive there."><meta property="og:image" content="https://busyranks.com/share.jpg"><meta property="og:url" content="https://busyranks.com/"><meta name="theme-color" content="#0A0A0B">
 <style>
-:root{color-scheme:dark}
-body{margin:0;background:#0A0A0B;color:#C9C9CE;font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main,header,footer{max-width:680px;margin:0 auto;padding:0 20px}
-header{display:flex;align-items:center;gap:12px;padding-top:28px;font-weight:900;font-size:24px;color:#fff}
-header b{background:#FFD60A;color:#000;font-size:14px;letter-spacing:.08em;border-radius:6px;padding:4px 9px}
-h1{color:#fff;font-size:34px;line-height:1.15;margin:32px 0 8px}
-h2{color:#fff;font-size:22px;line-height:1.25;margin:34px 0 6px}
-p,ul{margin:6px 0 12px}ul{padding-left:22px}li{margin:6px 0}
-a{color:#FFD60A;overflow-wrap:anywhere}a:focus-visible{outline:3px solid #FFD60A;outline-offset:3px}
-.btn{display:inline-block;background:#FFD60A;color:#000;font-weight:800;text-decoration:none;border-radius:12px;padding:14px 22px;margin:10px 0}
-footer{margin-top:44px;padding-bottom:44px;font-size:16px}
-</style></head><body><header><b>TAXI</b>BusyRanks</header><main>
-<h1>BusyRanks help</h1><p>BusyRanks helps London black cab drivers see where work is likely. Something wrong or not clear? Write to us and we will answer.</p>
-<a class="btn" href="mailto:ranksbusy@gmail.com?subject=BusyRanks%20help">Email us</a>
-<p><a href="mailto:ranksbusy@gmail.com">ranksbusy@gmail.com</a>. Tell us what happened, on which screen, and which iPhone or iPad you have. Please do not send passwords or card details.</p>
-<h2>I have paid, but the app asks me to pay again</h2><p>Check that the iPhone uses the Apple Account that paid. Then tap Restore purchase on the subscription screen.</p>
-<h2>The price does not load</h2><p>Check your signal, then tap the message to try again.</p>
-<h2>How do I cancel?</h2><p>On your iPhone open Settings, tap your name, then Subscriptions, then BusyRanks. Deleting the app or your profile does not cancel it.</p>
-<h2>How do I get my money back?</h2><p>Apple handles payments and refunds: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
-<h2>How do I delete my account?</h2><p>Tap the picture at the top right and go to the bottom of the screen. Tap Delete my profile, Delete my account or Delete my guest account.</p>
-<h2>I have a new phone</h2><p>Add your email in your profile on the old phone. On the new one, use the same email and the code we send you. That brings back your name and points. It does not bring back your fares: make a backup in the Money tab first.</p>
-<h2>Does it work without location?</h2><p>Yes. You will not see how far each rank is. Your reports still count for points when another driver agrees.</p>
-<h2>Another driver has a rude name or sends false reports</h2><p>Tap his picture next to the report, or in the Club tab. You can report him to us or block him.</p>
-<h2>I do not have a Heathrow tag</h2><p>Do not go to the Heathrow ranks. Choose No tag in the app and it leaves them out.</p>
-<h2>Subscription</h2><ul><li>Apple takes the payment. It renews every month until you cancel in Settings → your name → Subscriptions.</li>
-<li>Deleting your profile or the app does not cancel it.</li>
-<li>Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. Your legal rights are not affected.</li></ul>
-<h2>Points</h2><ul><li>Points thank you for useful reports. They are not money, and you can’t sell or give them to anyone.</li>
-<li>The welcome bonus is given once, for 10 reports that earned points, on 5 different days, when another driver has agreed with you. You don’t need location to earn points: without it, a report counts when another driver agrees. Points are never given for App Store ratings.</li>
-<li>Points from false reports, or from drivers helping each other cheat, can be taken away.</li>
-<li>The Green badge run game is for fun and practice. Its marks and trophies stay in the game: they give no points. Its routes are worked out for ordinary cars and may be out of date, so always follow the signs.</li>
-<li>We may change how points work. Apple does not run or sponsor this.</li></ul>
-<h2>Community rules</h2><ul><li>No abuse, threats, racism, sexual or illegal content. We don’t tolerate any of it.</li>
-<li>No one else’s name or private details.</li>
-<li>Report ranks honestly, and only when parked.</li>
-<li>Tap a driver’s picture to report or block them. We remove what breaks the rules and can ban drivers who keep doing it.</li>
-<li>Think we got it wrong? Write to <a href="mailto:ranksbusy@gmail.com">ranksbusy@gmail.com</a> and we will look again.</li></ul>
-</main><footer><p><a href="./">Help</a> · <a href="privacy.html">Privacy policy</a></p>
-<p>BusyRanks is independent. It is not run by, connected to or endorsed by TfL, National Rail, Heathrow, Apple or any council.</p></footer></body></html>
+@font-face{font-family:Barlow;src:url(barlow-latin-500-normal.woff2);font-weight:400 600;font-display:swap}
+@font-face{font-family:Barlow;src:url(barlow-latin-700-normal.woff2);font-weight:700 900;font-display:swap}
+@font-face{font-family:Road;src:url(barlow-semi-condensed-latin-700-normal.woff2);font-weight:700;font-display:swap}
+:root{color-scheme:dark;--night:#0A0A0B;--lamp:#FFD60A;--paper:#fff;--fog:#CFCFD6;--river:#0E2742}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--fog);font:21px/1.5 Barlow,system-ui,sans-serif}
+.in{max-width:1180px;margin:0 auto;padding-inline:24px}
+h1,h2{font-family:Road,Barlow,sans-serif;font-weight:700;color:var(--paper);text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,6.6vw,88px);line-height:1;letter-spacing:-.015em}
+h2{font-size:clamp(34px,4.2vw,54px);line-height:1.05;letter-spacing:-.01em}
+p{margin:18px 0 0;max-width:34em}
+a{color:var(--lamp)}a:focus-visible{outline:3px solid var(--lamp);outline-offset:4px;border-radius:4px}
+img{display:block;max-width:100%;height:auto}
+.hero{position:relative;background:#0b0c10 url(london.webp) 60% 40%/cover;isolation:isolate;min-height:min(860px,100svh);display:flex;flex-direction:column}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.86) 0,rgba(10,10,11,.6) 42%,rgba(10,10,11,0) 72%),linear-gradient(0deg,var(--night) 0,rgba(10,10,11,0) 22%)}
+.hero>*{position:relative;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:24px}
+.name{display:flex;align-items:center;gap:12px;color:var(--paper);font-weight:700;font-size:27px;text-decoration:none}
+.sign{background:var(--lamp);color:#000;font-weight:700;font-size:16px;letter-spacing:.06em;border-radius:7px;padding:4px 11px;box-shadow:0 0 22px rgba(255,214,10,.55)}
+.top nav{display:flex;gap:26px}.top nav a{color:var(--paper);font-weight:700;padding:10px 0}
+.say{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:center;flex:1;padding-block:36px 90px}
+.say p{font-size:24px;line-height:1.42;color:#E9E9EE;max-width:25em}
+.say .soon{color:var(--lamp);font-weight:700;margin-top:26px}
+figure{margin:0}figcaption{font-size:17px;color:var(--fog);margin-top:12px}
+.rank img{border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.65)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;align-items:center;padding-block:110px 0}
+.row.flip>:first-child{order:2}
+.shot img{border-radius:26px;border:1px solid #2A2A2F;max-height:720px;width:auto;margin-inline:auto}.shot figcaption{text-align:center}
+dl{margin:28px 0 0;border-top:1px solid #34343a}dl div{display:grid;grid-template-columns:9em 1fr;gap:20px;padding:15px 0;border-bottom:1px solid #34343a}dt{color:var(--paper);font-weight:700}dd{margin:0}
+.fare{background:var(--lamp);color:#141200;margin-top:120px}.fare .in{display:grid;grid-template-columns:auto 1fr;gap:26px 72px;align-items:center;padding-block:64px}
+.fare h2{color:#000;font-size:clamp(76px,11vw,150px);line-height:.86}.fare h2 span{display:block;font-size:.27em;line-height:1.3;letter-spacing:0}
+.fare p{margin:0 0 10px;font-weight:600;font-size:23px;max-width:28em}
+.fair{padding-block:100px 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 72px}.fair h2{font-size:clamp(30px,3.2vw,40px)}
+footer{border-top:1px solid #2A2A2F;margin-top:60px;padding-block:34px 60px;font-size:18px}footer a{display:inline-block;padding:8px 24px 8px 0;font-weight:700}footer p{max-width:60em;margin-top:12px}
+@media(max-width:860px){body{font-size:20px}.hero{background-image:url(london-m.webp);background-position:50% 0}.hero::before{background:linear-gradient(0deg,var(--night) 0,rgba(10,10,11,.62) 60%,rgba(10,10,11,.8) 100%)}
+.say,.row,.fare .in,.fair{grid-template-columns:minmax(0,1fr)}.say{gap:40px;padding-block:44px 40px}.say p{font-size:22px}.row{gap:34px;padding-top:84px}.row.flip>:first-child{order:0}.top nav a:first-child{display:none}.fare{margin-top:84px}.fair{padding-top:76px}dl div{grid-template-columns:1fr;gap:2px}.shot img{max-height:620px}}
+</style></head><body>
+<div class="hero">
+ <header class="in top"><a class="name" href="./"><span class="sign">TAXI</span>BusyRanks</a><nav aria-label="Pages"><a href="#price">Price</a><a href="help.html">Help</a></nav></header>
+ <div class="in say">
+  <div><h1>See where the work is likely, before you drive there</h1>
+  <p>BusyRanks is an app for London black cab drivers. It compares the taxi ranks now and in one hour, and tells you why.</p>
+  <p class="soon">Coming soon to iPhone and iPad</p></div>
+  <figure class="rank"><img src="rank.webp" width="720" height="580" alt="The app's best place to try now: Waterloo, good work likely, about 2 miles away, with the reasons and a Take me there button."><figcaption>Example of what the app shows</figcaption></figure>
+ </div>
+</div>
+<main>
+ <section class="in row">
+  <div><h2>Every rank comes with its reasons</h2><p>No secret score. You see what the app sees, and you decide where to go.</p></div>
+  <dl><div><dt>Trains</dt><dd>Delays that leave people looking for a cab</dd></div><div><dt>Heathrow</dt><dd>Flights landing at each terminal in the next hour</dd></div><div><dt>Time of day</dt><dd>Rush hours, evenings and holidays</dd></div><div><dt>Drivers</dt><dd>What other drivers have just seen on the rank</dd></div></dl>
+ </section>
+ <section class="in row flip">
+  <div><h2>Your fares stay on your phone</h2><p>Log a fare in two taps. See your week, your costs and an estimate of your tax. We never receive any of it.</p><p>Changing your phone? Make a backup first, and your records come with you.</p></div>
+  <figure class="shot"><img src="money.webp" width="780" height="1073" loading="lazy" alt="The Money screen with profit, fares and costs for the week as bars."><figcaption>Made-up fares, as an example</figcaption></figure>
+ </section>
+ <section class="in row">
+  <div><h2>Quiet rank? Practise the Knowledge</h2><p>Green badge run puts the real streets of central London on your screen in 3D. Find places, name roads and call the turns. Get one wrong and it shows you the right answer, and why.</p></div>
+  <figure class="shot"><img src="game.webp" width="780" height="1688" loading="lazy" alt="The game in 3D: a black cab at a junction near St Paul's, the right road lit up in green, and why it is right."><figcaption>Green badge run, inside the app</figcaption></figure>
+ </section>
+ <section class="fare" id="price"><div class="in"><h2>£4.99<span>a month</span></h2><div><p>Your first week is free if you are new to BusyRanks.</p><p>One price for everything. No adverts. Cancel any time in your Apple settings.</p></div></div></section>
+ <section class="in fair">
+  <div><h2>It can’t promise you a passenger</h2><p>These are estimates from public information and other drivers. They can be wrong or late. You may still have to wait.</p></div>
+  <div><h2>Only when you are parked</h2><p>Use it when you are safely and legally parked, never while driving. And no Heathrow tag means no Heathrow ranks: the app leaves them out.</p></div>
+ </section>
+</main>
+<footer class="in"><a href="help.html">Help</a><a href="privacy.html">Privacy policy</a><a href="mailto:ranksbusy@gmail.com">ranksbusy@gmail.com</a>
+<p>BusyRanks is independent. It is not run by, connected to or endorsed by TfL, National Rail, Heathrow, Apple or any council. Map data © <a href="https://www.openstreetmap.org/copyright" style="padding:0">OpenStreetMap contributors</a>.</p></footer>
+</body></html>
