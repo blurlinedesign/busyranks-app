@@ -1,75 +1,79 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BusyRanks: see where the work is likely, for London black cab drivers</title>
-<meta name="description" content="BusyRanks compares London taxi ranks now and in an hour, and tells you why. An app for black cab drivers on iPhone and iPad.">
+<meta name="description" content="BusyRanks compares London taxi ranks now and in one hour, and tells you why. An app for black cab drivers on iPhone and iPad.">
 <link rel="canonical" href="https://busyranks.com/"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<meta property="og:title" content="BusyRanks for London black cab drivers"><meta property="og:description" content="See where the work is likely, before you drive there."><meta property="og:image" content="https://busyranks.com/share.jpg"><meta property="og:url" content="https://busyranks.com/"><meta name="theme-color" content="#0A0A0B">
+<meta property="og:title" content="BusyRanks for London black cab drivers"><meta property="og:description" content="See where the work is likely, before you drive there."><meta property="og:image" content="https://busyranks.com/share.jpg"><meta property="og:url" content="https://busyranks.com/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a0e18">
+<link rel="preload" href="barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Barlow;src:url(barlow-latin-500-normal.woff2);font-weight:400 600;font-display:swap}
 @font-face{font-family:Barlow;src:url(barlow-latin-700-normal.woff2);font-weight:700 900;font-display:swap}
 @font-face{font-family:Road;src:url(barlow-semi-condensed-latin-700-normal.woff2);font-weight:700;font-display:swap}
-:root{color-scheme:dark;--night:#0A0A0B;--lamp:#FFD60A;--paper:#fff;--fog:#CFCFD6;--river:#0E2742}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--night);color:var(--fog);font:21px/1.5 Barlow,system-ui,sans-serif}
-.in{max-width:1180px;margin:0 auto;padding-inline:24px}
-h1,h2{font-family:Road,Barlow,sans-serif;font-weight:700;color:var(--paper);text-wrap:balance;margin:0}
-h1{font-size:clamp(44px,6.6vw,88px);line-height:1;letter-spacing:-.015em}
-h2{font-size:clamp(34px,4.2vw,54px);line-height:1.05;letter-spacing:-.01em}
-p{margin:18px 0 0;max-width:34em}
-a{color:var(--lamp)}a:focus-visible{outline:3px solid var(--lamp);outline-offset:4px;border-radius:4px}
-img{display:block;max-width:100%;height:auto}
-.hero{position:relative;background:#0b0c10 url(london.webp) 60% 40%/cover;isolation:isolate;min-height:min(860px,100svh);display:flex;flex-direction:column}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.86) 0,rgba(10,10,11,.6) 42%,rgba(10,10,11,0) 72%),linear-gradient(0deg,var(--night) 0,rgba(10,10,11,0) 22%)}
-.hero>*{position:relative;width:100%}
-.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:24px}
-.name{display:flex;align-items:center;gap:12px;color:var(--paper);font-weight:700;font-size:27px;text-decoration:none}
-.sign{background:var(--lamp);color:#000;font-weight:700;font-size:16px;letter-spacing:.06em;border-radius:7px;padding:4px 11px;box-shadow:0 0 22px rgba(255,214,10,.55)}
-.top nav{display:flex;gap:26px}.top nav a{color:var(--paper);font-weight:700;padding:10px 0}
-.say{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:center;flex:1;padding-block:36px 90px}
-.say p{font-size:24px;line-height:1.42;color:#E9E9EE;max-width:25em}
-.say .soon{color:var(--lamp);font-weight:700;margin-top:26px}
-figure{margin:0}figcaption{font-size:17px;color:var(--fog);margin-top:12px}
-.rank img{border-radius:24px;box-shadow:0 24px 80px rgba(0,0,0,.65)}
-.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;align-items:center;padding-block:110px 0}
-.row.flip>:first-child{order:2}
-.shot img{border-radius:26px;border:1px solid #2A2A2F;max-height:720px;width:auto;margin-inline:auto}.shot figcaption{text-align:center}
-dl{margin:28px 0 0;border-top:1px solid #34343a}dl div{display:grid;grid-template-columns:9em 1fr;gap:20px;padding:15px 0;border-bottom:1px solid #34343a}dt{color:var(--paper);font-weight:700}dd{margin:0}
-.fare{background:var(--lamp);color:#141200;margin-top:120px}.fare .in{display:grid;grid-template-columns:auto 1fr;gap:26px 72px;align-items:center;padding-block:64px}
-.fare h2{color:#000;font-size:clamp(76px,11vw,150px);line-height:.86}.fare h2 span{display:block;font-size:.27em;line-height:1.3;letter-spacing:0}
-.fare p{margin:0 0 10px;font-weight:600;font-size:23px;max-width:28em}
-.fair{padding-block:100px 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 72px}.fair h2{font-size:clamp(30px,3.2vw,40px)}
-footer{border-top:1px solid #2A2A2F;margin-top:60px;padding-block:34px 60px;font-size:18px}footer a{display:inline-block;padding:8px 24px 8px 0;font-weight:700}footer p{max-width:60em;margin-top:12px}
-@media(max-width:860px){body{font-size:20px}.hero{background-image:url(london-m.webp);background-position:50% 0}.hero::before{background:linear-gradient(0deg,var(--night) 0,rgba(10,10,11,.62) 60%,rgba(10,10,11,.8) 100%)}
-.say,.row,.fare .in,.fair{grid-template-columns:minmax(0,1fr)}.say{gap:40px;padding-block:44px 40px}.say p{font-size:22px}.row{gap:34px;padding-top:84px}.row.flip>:first-child{order:0}.top nav a:first-child{display:none}.fare{margin-top:84px}.fair{padding-top:76px}dl div{grid-template-columns:1fr;gap:2px}.shot img{max-height:620px}}
+:root{color-scheme:dark;--night:#0a0e18;--lamp:#FFD60A;--paper:#fff;--fog:#D9DBE4;--go:#4BE364;--mid:#FFB03A;--low:#FF7A70}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--night)}
+body{margin:0;color:var(--fog);font:21px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Road,Barlow,sans-serif;font-weight:700;color:var(--paper);text-wrap:balance;margin:0;letter-spacing:-.012em}
+h1{font-size:clamp(46px,6.9vw,104px);line-height:.96}h2{font-size:clamp(38px,4.9vw,72px);line-height:1}
+p{margin:20px 0 0;max-width:30em;text-wrap:pretty}a{color:var(--lamp)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+#stage{position:fixed;inset:0;height:100lvh;background:#0a0e18 url(london.webp) 60% 40%/cover}
+#city{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s}#city.on{opacity:1}
+#stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,14,24,.93) 0,rgba(10,14,24,.78) 34%,rgba(10,14,24,0) 60%)}
+#marks{position:absolute;inset:0;z-index:1;overflow:hidden}#marks div{position:absolute;left:0;top:0;opacity:0;transition:opacity .3s;display:flex;align-items:center;gap:8px;margin:-17px 0 0 -17px;font-weight:700;font-size:17px;color:#fff;white-space:nowrap;text-shadow:0 1px 6px #000,0 0 3px #000}
+#marks i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#000;font-size:19px;background:var(--c)}.go{--c:var(--go)}.mid{--c:var(--mid)}.low{--c:var(--low)}
+.top{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:max(22px,env(safe-area-inset-top)) clamp(20px,5vw,76px) 0}
+.name{display:flex;align-items:center;gap:12px;color:var(--paper);font-weight:700;font-size:28px;text-decoration:none}
+.sign{background:var(--lamp);color:#000;font-weight:700;font-size:17px;letter-spacing:.06em;border-radius:7px;padding:4px 12px;box-shadow:0 0 34px rgba(255,214,10,.65)}
+.top nav{display:flex;gap:28px}.top nav a{color:var(--paper);font-weight:700;padding:12px 0}
+main{position:relative;z-index:2}
+.ch{padding:90px clamp(20px,5vw,76px)}.words{max-width:600px}
+.hero .words{max-width:min(720px,50vw)}.hero p{font-size:25px;line-height:1.4;color:#F1F2F6;max-width:24em}.soon{color:var(--lamp)!important;font-weight:700}
+.live .ch{height:210vh;padding-block:0}.live .hero{height:170vh}.live .drive{height:430vh}.live .quiz{height:190vh}
+.live .words{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:90px 60px}
+#when{display:inline-flex;margin-top:30px;background:#1B2130;border-radius:16px;padding:5px;align-self:flex-start}#when button{font-weight:700;font-size:22px;padding:13px 26px;border-radius:12px;color:#fff}#when [aria-pressed=true]{background:var(--lamp);color:#000}
+#list{list-style:none;margin:24px 0 0;padding:0;max-width:470px}#list li{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:16px;padding:11px 0;border-bottom:1px solid #39415480;font-size:24px;color:#fff;font-weight:700}#list b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#000;font-size:22px}#list em{font-style:normal;color:var(--c)}
+.small{font-size:18px;color:#B9BECC;margin-top:16px}
+.why{margin:30px 0 0;max-width:500px;font-size:23px;color:#fff}.why div{display:grid;grid-template-columns:62px 1fr;padding:13px 0;border-bottom:1px solid #39415480}.why dt{font-family:Road;font-weight:700;color:var(--go);font-size:30px;line-height:1.1}.why dd{margin:0}.why .sum dt,.why .sum dd{color:var(--lamp);font-weight:700}
+#hud{display:none}.live #hud{display:block;margin-top:34px}#road{font-family:Road;font-weight:700;font-size:clamp(34px,4vw,56px);line-height:1.05;color:#000;background:#fff;border-radius:10px;padding:10px 20px 12px;display:inline-block;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #111}#left{font-size:23px;font-weight:700;color:var(--lamp);margin-top:14px;min-height:1.5em}
+#plates{display:grid;gap:12px;margin-top:30px;max-width:460px}#plates button{background:#fff;color:#111;font-family:Road;font-weight:700;font-size:28px;text-align:left;border-radius:10px;padding:14px 22px 16px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #111}#plates button:hover{background:var(--lamp);box-shadow:inset 0 0 0 3px var(--lamp),inset 0 0 0 5px #111}
+#answer{margin-top:26px;max-width:480px}#aT{font-family:Road;font-weight:700;font-size:36px;line-height:1.1;margin:0}.right #aT{color:var(--go)}.wrong #aT{color:var(--low)}#aW{color:#fff;margin-top:12px}#aF{margin-top:12px}#more{margin-top:22px;background:var(--lamp);color:#000;font-weight:700;font-size:22px;border-radius:14px;padding:15px 26px}
+#solid{background:var(--night);position:relative;z-index:3}
+.fares{max-width:1300px;margin:0 auto;padding:130px clamp(20px,5vw,76px) 120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:80px;align-items:center}
+figure{margin:0}figcaption{font-size:18px;color:#B9BECC;margin-top:14px}img{display:block;max-width:100%;height:auto}.fares img{border-radius:28px;border:1px solid #2b3244}
+.price{background:var(--lamp);color:#16130a}.price>div{max-width:1300px;margin:0 auto;padding:90px clamp(20px,5vw,76px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px 90px;align-items:end}
+.price h2{color:#000;font-size:clamp(104px,17vw,250px);line-height:.76;letter-spacing:-.03em}.price h2 span{display:block;font-size:.2em;line-height:1.2;letter-spacing:0;margin-top:.35em}
+.price ul{margin:0;padding:0;list-style:none;font-size:clamp(23px,2vw,28px);font-weight:600;line-height:1.35}.price li{padding:14px 0;border-top:2px solid #16130a}
+.fair{max-width:1300px;margin:0 auto;padding:110px clamp(20px,5vw,76px) 70px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 90px}.fair h2{font-size:clamp(32px,3.2vw,46px)}
+footer{max-width:1300px;margin:0 auto;border-top:1px solid #2b3244;padding:34px clamp(20px,5vw,76px) 70px;font-size:18px}footer a{display:inline-block;padding:9px 26px 9px 0;font-weight:700}footer p{max-width:62em;margin-top:12px}
+@media(max-width:899px){body{font-size:20px}#stage{background-image:url(london-m.webp);background-position:50% 0;background-size:cover}
+#stage::after{background:linear-gradient(0deg,rgba(10,14,24,.97) 0,rgba(10,14,24,.92) 40%,rgba(10,14,24,.12) 68%,rgba(10,14,24,.35) 100%)}
+.hero .words,.words{max-width:none}.hero p{font-size:21px;margin-top:14px}.live .words{justify-content:flex-end;padding-block:90px max(26px,env(safe-area-inset-bottom))}h1{font-size:clamp(42px,12.4vw,60px)}h2{font-size:clamp(33px,9vw,46px)}p{margin-top:14px}
+#when{margin-top:18px}#when button{padding:12px 20px;font-size:20px}#list{margin-top:12px}#list li{font-size:20px;padding:7px 0;grid-template-columns:34px 1fr auto;gap:12px}#list b{width:33px;height:33px;font-size:19px}.small{font-size:17px;margin-top:10px}
+#marks div{font-size:15px}#marks i{width:28px;height:28px;font-size:16px}#marks div{margin:-14px 0 0 -14px}.why{margin-top:16px;font-size:20px}.why div{padding:9px 0;grid-template-columns:52px 1fr}.why dt{font-size:26px}.live #hud{margin-top:16px}#left{margin-top:8px;font-size:21px}
+#plates{margin-top:18px;gap:9px}#plates button{font-size:24px;padding:11px 18px 13px}#answer{margin-top:16px}#aT{font-size:29px}#more{margin-top:16px;width:100%}
+.top nav a:first-child{display:none}.fares,.price>div,.fair{grid-template-columns:minmax(0,1fr)}.fares{padding-block:84px;gap:44px}.price>div{padding-block:64px;gap:44px}.fair{padding-top:80px}}
+@media(max-width:899px){.quiz:has(#answer:not([hidden])) .words>p{display:none}}
+@media(max-height:700px) and (max-width:899px){.quiz .words>p,.ranks .words>p:first-of-type{display:none}}
+html:not(.live) .on3d{display:none}html.live .off3d{display:none}
+@media(max-width:899px){html:not(.live) #stage::after{background:rgba(10,14,24,.78)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style></head><body>
-<div class="hero">
- <header class="in top"><a class="name" href="./"><span class="sign">TAXI</span>BusyRanks</a><nav aria-label="Pages"><a href="#price">Price</a><a href="help.html">Help</a></nav></header>
- <div class="in say">
-  <div><h1>See where the work is likely, before you drive there</h1>
-  <p>BusyRanks is an app for London black cab drivers. It compares the taxi ranks now and in one hour, and tells you why.</p>
-  <p class="soon">Coming soon to iPhone and iPad</p></div>
-  <figure class="rank"><img src="rank.webp" width="720" height="580" alt="The app's best place to try now: Waterloo, good work likely, about 2 miles away, with the reasons and a Take me there button."><figcaption>Example of what the app shows</figcaption></figure>
- </div>
-</div>
+<div id="stage" aria-hidden="true"><canvas id="city"></canvas><div id="marks"></div></div>
+<header class="top"><a class="name" href="./"><span class="sign">TAXI</span>BusyRanks</a><nav aria-label="Pages"><a href="#price">Price</a><a href="help.html">Help</a></nav></header>
 <main>
- <section class="in row">
-  <div><h2>Every rank comes with its reasons</h2><p>No secret score. You see what the app sees, and you decide where to go.</p></div>
-  <dl><div><dt>Trains</dt><dd>Delays that leave people looking for a cab</dd></div><div><dt>Heathrow</dt><dd>Flights landing at each terminal in the next hour</dd></div><div><dt>Time of day</dt><dd>Rush hours, evenings and holidays</dd></div><div><dt>Drivers</dt><dd>What other drivers have just seen on the rank</dd></div></dl>
- </section>
- <section class="in row flip">
-  <div><h2>Your fares stay on your phone</h2><p>Log a fare in two taps. See your week, your costs and an estimate of your tax. We never receive any of it.</p><p>Changing your phone? Make a backup first, and your records come with you.</p></div>
-  <figure class="shot"><img src="money.webp" width="780" height="1073" loading="lazy" alt="The Money screen with profit, fares and costs for the week as bars."><figcaption>Made-up fares, as an example</figcaption></figure>
- </section>
- <section class="in row">
-  <div><h2>Quiet rank? Practise the Knowledge</h2><p>Green badge run puts the real streets of central London on your screen in 3D. Find places, name roads and call the turns. Get one wrong and it shows you the right answer, and why.</p></div>
-  <figure class="shot"><img src="game.webp" width="780" height="1688" loading="lazy" alt="The game in 3D: a black cab at a junction near St Paul's, the right road lit up in green, and why it is right."><figcaption>Green badge run, inside the app</figcaption></figure>
- </section>
- <section class="fare" id="price"><div class="in"><h2>£4.99<span>a month</span></h2><div><p>Your first week is free if you are new to BusyRanks.</p><p>One price for everything. No adverts. Cancel any time in your Apple settings.</p></div></div></section>
- <section class="in fair">
-  <div><h2>It can’t promise you a passenger</h2><p>These are estimates from public information and other drivers. They can be wrong or late. You may still have to wait.</p></div>
-  <div><h2>Only when you are parked</h2><p>Use it when you are safely and legally parked, never while driving. And no Heathrow tag means no Heathrow ranks: the app leaves them out.</p></div>
- </section>
+ <section class="ch hero" data-scene="hero"><div class="words"><h1>See where the work is likely, before you drive there</h1><p>BusyRanks is an app for London black cab drivers. It compares the taxi ranks now and in one hour, and tells you why.</p><p class="soon">Coming soon to iPhone and iPad</p></div></section>
+ <section class="ch ranks" data-scene="ranks"><div class="words"><h2>Which rank first?</h2><p>The app puts the best five at the top. Try it.</p><div id="when" role="group" aria-label="When"><button value="0" aria-pressed="true">Now</button><button value="1" aria-pressed="false">In 1 hour</button></div><ol id="list" aria-live="polite"><li><b>1</b><span>Waterloo</span><em>Good work</em></li></ol><p class="small">An example evening. The app uses today’s information.</p></div></section>
+ <section class="ch" data-scene="why"><div class="words"><h2>Every rank comes with its reasons</h2><p>You see what the app sees. Then you decide.</p><dl class="why"><div><dt>+3</dt><dd>South Western Railway: severe delays</dd></div><div><dt>+2</dt><dd>Evening rush</dd></div><div class="sum"><dt>5</dt><dd>Waterloo: good work likely</dd></div></dl><p>It also looks at Heathrow flights, the time of day, holidays, and what other drivers have just seen on the rank.</p></div></section>
+ <section class="ch drive" data-scene="drive"><div class="words"><h2>Then it shows you the way</h2><p>One tap on Take me there opens it in your maps app.<span class="on3d"> Keep scrolling to drive.</span></p><div id="hud"><div id="road">Strand</div><div id="left"></div></div></div></section>
+ <section class="ch quiz" data-scene="quiz"><div class="words"><h2>Quiet rank? Practise the Knowledge</h2><p>Green badge run is a 3D game inside the app, on the real streets of central London.<span class="on3d"> Have a go: which road is lit up?</span><span class="off3d"> Find places, name roads and call the turns. Get one wrong and it shows you the right answer, and why.</span></p><div class="on3d"><div id="plates"></div><div id="answer" role="status" hidden><p id="aT"></p><p id="aW"></p><p id="aF"></p><button id="more">Next question</button></div></div></div></section>
+ <div id="solid">
+  <section class="fares"><div><h2>Your fares stay on your phone</h2><p>Log a fare in two taps. See your week, your costs and an estimate of your tax. We never receive any of it.</p><p>Changing your phone? Make a backup first, and your records come with you.</p></div><figure><img src="money.webp" width="780" height="1073" loading="lazy" alt="The Money screen with profit, fares and costs for the week as bars."><figcaption>Made-up fares, as an example</figcaption></figure></section>
+  <section class="price" id="price"><div><h2>£4.99<span>a month</span></h2><ul><li>Your first week is free if you are new to BusyRanks.</li><li>One price for everything. No adverts.</li><li>Cancel any time in your Apple settings.</li></ul></div></section>
+  <section class="fair"><div><h2>It can’t promise you a passenger</h2><p>These are estimates from public information and other drivers. They can be wrong or late. You may still have to wait.</p></div><div><h2>Only when you are parked</h2><p>Use it when you are safely and legally parked, never while driving. No Heathrow tag? The app leaves the Heathrow ranks out.</p></div></section>
+  <footer><a href="help.html">Help</a><a href="privacy.html">Privacy policy</a><a href="mailto:ranksbusy@gmail.com">ranksbusy@gmail.com</a><p>BusyRanks is independent. It is not run by, connected to or endorsed by TfL, National Rail, Heathrow, Apple or any council. Map data © <a href="https://www.openstreetmap.org/copyright" style="padding:0">OpenStreetMap contributors</a>, Open Database Licence. The routes here are for ordinary cars.</p></footer>
+ </div>
 </main>
-<footer class="in"><a href="help.html">Help</a><a href="privacy.html">Privacy policy</a><a href="mailto:ranksbusy@gmail.com">ranksbusy@gmail.com</a>
-<p>BusyRanks is independent. It is not run by, connected to or endorsed by TfL, National Rail, Heathrow, Apple or any council. Map data © <a href="https://www.openstreetmap.org/copyright" style="padding:0">OpenStreetMap contributors</a>.</p></footer>
+<script type="module" src="site.js"></script>
 </body></html>
